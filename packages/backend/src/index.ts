@@ -21,6 +21,7 @@ backend.add(
 );
 backend.add(import('@env0/backstage-scaffolder-backend-env0'));
 backend.add(import('./modules/env0-environment-link'));
+backend.add(import('@backstage/plugin-catalog-backend-module-github'));
 
 // techdocs plugin
 backend.add(import('@backstage/plugin-techdocs-backend'));

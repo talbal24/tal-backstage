@@ -83,19 +83,13 @@ spec:
           and creates it when the PR is merged.
         commitMessage: Add env0 discovery file
 
-    - id: register
-      name: Register in catalog
-      action: catalog:register
-      input:
-        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
-        catalogInfoPath: /catalog-info.yaml
-
   output:
     links:
       - title: Repository
         url: ${{ steps.publish.output.remoteUrl }}
       - title: Discovery pull request
         url: ${{ steps['discovery-pr'].output.remoteUrl }}
+      # Backstage's GitHub discovery adds the service within about a minute.
       - title: Open in catalog
         icon: catalog
-        entityRef: ${{ steps.register.output.entityRef }}
+        entityRef: component:default/${{ parameters.serviceName }}

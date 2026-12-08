@@ -200,6 +200,18 @@ scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
 
 catalog:
+  providers:
+    github:
+      # Picks up every service repo created by the "New service on AWS" template.
+      demoServices:
+        organization: talbal24
+        catalogPath: /catalog-info.yaml
+        filters:
+          branch: main
+          repository: '^env0-demo-svc-.*$'
+        schedule:
+          frequency: { minutes: 1 }
+          timeout: { minutes: 1 }
   import:
     entityFilename: catalog-info.yaml
     pullRequestBranchName: backstage-integration
