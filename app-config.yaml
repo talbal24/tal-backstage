@@ -121,7 +121,10 @@ backend:
   # The production database configuration is stored in app-config.production.yaml
   database:
     client: better-sqlite3
-    connection: ':memory:'
+    # Kept on disk so services created by the template survive restarts.
+    # Relative to packages/backend; gitignored.
+    connection:
+      directory: ../../.backstage-data
   # see https://backstage.io/docs/ai/mcp-actions#actions-configuration for more details
   actions:
     pluginSources:
@@ -140,6 +143,11 @@ integrations:
     # - host: ghe.example.net
     #   apiBaseUrl: https://ghe.example.net/api/v3
     #   token: ${GHE_TOKEN}
+
+# Used by the env0-environment-link catalog module (packages/backend/src/modules).
+env0:
+  apiUrl: https://api.env0.com
+  accessToken: ${ENV0_ACCESS_TOKEN}
 
 proxy:
   endpoints:

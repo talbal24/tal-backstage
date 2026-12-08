@@ -7,9 +7,10 @@ metadata:
     - env0
   annotations:
     github.com/project-slug: talbal24/${{ values.repoName }}
-    env0.com/organization-id: bde19c6d-d0dc-4b11-a951-8f43fe49db92
-    # Add after env zero creates the environment (on merge of the discovery PR):
-    # env0.com/environment-id: <environment id>
+    # Backstage looks up the env zero environment by name once it exists (after the
+    # discovery PR merges) and adds env0.com/environment-id, which shows the env zero tab.
+    env0.com/project-id: e24abfb7-8d2c-4da2-974e-65efacb82bb5
+    env0.com/environment-name: ${{ values.serviceName }}-${{ values.environment }}
 spec:
   type: service
   lifecycle: experimental

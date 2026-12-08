@@ -1,12 +1,12 @@
-# Smoke check for the env zero plugin: replace the environment ID with any
-# environment in the demo project, open this component, and check the env zero tab.
+# Smoke check for the env zero plugin and the environment-link module: set the environment
+# name to any environment in the demo project, restart, and open this component's env zero tab.
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: env0-plugin-check
   annotations:
-    env0.com/organization-id: bde19c6d-d0dc-4b11-a951-8f43fe49db92
-    env0.com/environment-id: REPLACE_WITH_ENVIRONMENT_ID
+    env0.com/project-id: e24abfb7-8d2c-4da2-974e-65efacb82bb5
+    env0.com/environment-name: demo1-dev
 spec:
   type: service
   lifecycle: experimental
