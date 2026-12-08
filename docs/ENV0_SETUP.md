@@ -37,8 +37,12 @@ Project Settings > Environment Discovery > File Discovery:
 
 ## e) Approval policy
 
-Project Settings > Policies > Approval policies: add `policies/approval.rego` from this repo
-(written in step 6).
+Project Settings > Policies > + Add Approval Policy:
+- Repository `talbal24/tal-backstage`, folder `policies/approval`.
+- env zero loads every `.rego` file in that folder (tests live in `policies/tests` on purpose).
+- Adding an approval policy turns off the template's "Approve plan automatically".
+- dev deploys are approved automatically; prod deploys and any plan that deletes resources wait
+  for one approval. Policies don't run on PR plans.
 
 ## f) Drift detection (optional)
 
