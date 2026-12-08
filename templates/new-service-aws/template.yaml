@@ -1,0 +1,101 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: new-service-aws
+  title: New service on AWS
+  description: >-
+    Creates a service repo with a build-only GitHub Actions workflow, then opens a PR that adds
+    an env zero discovery file. env zero plans the environment on the PR and deploys it on merge.
+  tags:
+    - env0
+    - aws
+spec:
+  owner: guests
+  type: service
+
+  parameters:
+    - title: Service
+      required: [serviceName, team, environment]
+      properties:
+        serviceName:
+          title: Service name
+          type: string
+          description: Lowercase letters, digits and hyphens.
+          pattern: '^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$'
+          ui:autofocus: true
+        team:
+          title: Owning team
+          type: string
+          default: platform
+        environment:
+          title: Environment
+          type: string
+          enum: [dev, prod]
+          default: dev
+
+  steps:
+    - id: fetch-skeleton
+      name: Fetch service skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        targetPath: ./repo
+        values:
+          serviceName: ${{ parameters.serviceName }}
+          team: ${{ parameters.team }}
+          environment: ${{ parameters.environment }}
+          repoName: env0-demo-svc-${{ parameters.serviceName }}
+
+    - id: publish
+      name: Create repository
+      action: publish:github
+      input:
+        sourcePath: ./repo
+        repoUrl: github.com?owner=talbal24&repo=env0-demo-svc-${{ parameters.serviceName }}
+        defaultBranch: main
+        repoVisibility: private
+        description: ${{ parameters.serviceName }} service (env zero demo)
+        gitCommitMessage: Initial service skeleton
+
+    - id: fetch-discovery
+      name: Fetch env zero discovery file
+      action: fetch:template
+      input:
+        url: ./discovery
+        targetPath: ./discovery
+        values:
+          serviceName: ${{ parameters.serviceName }}
+          team: ${{ parameters.team }}
+          environment: ${{ parameters.environment }}
+
+    - id: discovery-pr
+      name: Open PR with env zero discovery file
+      action: publish:github:pull-request
+      input:
+        repoUrl: github.com?owner=talbal24&repo=env0-demo-svc-${{ parameters.serviceName }}
+        sourcePath: ./discovery
+        branchName: add-env0-discovery
+        targetBranchName: main
+        title: Add env0 environment ${{ parameters.serviceName }}-${{ parameters.environment }}
+        description: >-
+          Adds `env0-discovery.yml` and its variables file. env zero plans the
+          `${{ parameters.serviceName }}-${{ parameters.environment }}` environment on this PR
+          and creates it when the PR is merged.
+        commitMessage: Add env0 discovery file
+
+    - id: register
+      name: Register in catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps.publish.output.remoteUrl }}
+      - title: Discovery pull request
+        url: ${{ steps['discovery-pr'].output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps.register.output.entityRef }}

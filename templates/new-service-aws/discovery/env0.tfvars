@@ -1,0 +1,5 @@
+service_name = "${{ values.serviceName }}"
+environment  = "${{ values.environment }}"
+team         = "${{ values.team }}"
+owner        = "${{ values.team }}"
+region       = "us-east-1"

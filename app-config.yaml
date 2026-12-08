@@ -205,6 +205,12 @@ catalog:
     - type: file
       target: ../../examples/env0-check.yaml
 
+    # Demo template: New service on AWS
+    - type: file
+      target: ../../templates/new-service-aws/template.yaml
+      rules:
+        - allow: [Template]
+
     # Local example template
     - type: file
       target: ../../examples/template/template.yaml

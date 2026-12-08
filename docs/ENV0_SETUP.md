@@ -25,6 +25,9 @@ The role needs S3 and SNS permissions for resources named `env0-demo-*`.
 
 Organization Settings > VCS Connections: the GitHub connection that can read
 `talbal24/*` repositories must be type **Deployment**. Discovery by file requires it.
+The env zero GitHub App must have access to **all repositories** of `talbal24` (GitHub >
+Settings > Applications > env zero > Repository access). The Backstage template creates a new
+private repo per service; with "Only select repositories" env zero can't see it.
 
 ## d) Discovery by file
 

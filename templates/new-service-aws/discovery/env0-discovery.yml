@@ -1,0 +1,11 @@
+# env zero discovery file. Schema:
+# https://docs.envzero.com/guides/admin-guide/environment-discovery/discovery-by-file
+environments:
+  ${{ values.serviceName }}-${{ values.environment }}:
+    name: ${{ values.serviceName }}-${{ values.environment }}
+    templateId: fe1cedd8-786f-4c21-8fac-f92f79f9ad44 # aws-service (tal-backstage/infra/aws-service)
+    projectId: e24abfb7-8d2c-4da2-974e-65efacb82bb5
+    variableFiles:
+      - path: env0.tfvars
+    pullRequestPlanDeployments: true
+    vcsPrCommentsEnabled: true

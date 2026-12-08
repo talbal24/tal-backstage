@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.serviceName }}
+  description: ${{ values.serviceName }} service, deployed by env zero
+  tags:
+    - env0
+  annotations:
+    github.com/project-slug: talbal24/${{ values.repoName }}
+    env0.com/organization-id: bde19c6d-d0dc-4b11-a951-8f43fe49db92
+    # Add after env zero creates the environment (on merge of the discovery PR):
+    # env0.com/environment-id: <environment id>
+spec:
+  type: service
+  lifecycle: experimental
+  owner: ${{ values.team }}
