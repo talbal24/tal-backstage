@@ -142,6 +142,16 @@ integrations:
     #   token: ${GHE_TOKEN}
 
 proxy:
+  endpoints:
+    # env zero API, used by the env zero plugin. ENV0_ACCESS_TOKEN is built by
+    # scripts/start.sh from ENV0_API_KEY_ID and ENV0_API_KEY_SECRET in .env.
+    /env0:
+      target: https://api.env0.com
+      changeOrigin: true
+      headers:
+        Authorization: Basic ${ENV0_ACCESS_TOKEN}
+        Accept: application/json
+        Content-Type: application/json
   ### Example for how to add a proxy endpoint for the frontend.
   ### A typical reason to do this is to handle HTTPS and CORS for internal services.
   # endpoints:
@@ -191,6 +201,9 @@ catalog:
     # Local example data, file locations are relative to the backend process, typically `packages/backend`
     - type: file
       target: ../../examples/entities.yaml
+
+    - type: file
+      target: ../../examples/env0-check.yaml
 
     # Local example template
     - type: file

@@ -19,6 +19,7 @@ backend.add(import('@backstage/plugin-scaffolder-backend-module-github'));
 backend.add(
   import('@backstage/plugin-scaffolder-backend-module-notifications'),
 );
+backend.add(import('@env0/backstage-scaffolder-backend-env0'));
 
 // techdocs plugin
 backend.add(import('@backstage/plugin-techdocs-backend'));
