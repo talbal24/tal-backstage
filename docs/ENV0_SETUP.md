@@ -30,7 +30,7 @@ Organization Settings > VCS Connections: the GitHub connection that can read
 
 Project Settings > Environment Discovery > File Discovery:
 - Enable it.
-- Repository scope regex: `^env0-demo-svc-.*`
+- Repository scope regex: `talbal24/env0-demo-svc-.*` (env zero requires the "org/repo" form)
 
 ## e) Approval policy
 
