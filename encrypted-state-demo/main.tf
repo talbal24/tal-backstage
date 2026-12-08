@@ -1,5 +1,5 @@
 resource "random_pet" "name" {
-  length = 2
+  length = 3
 }
 
 resource "random_password" "db" {
