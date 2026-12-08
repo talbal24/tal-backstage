@@ -200,6 +200,8 @@ scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
 
 catalog:
+  # Remove services whose repo was deleted (scripts/reset.sh) instead of keeping orphans.
+  orphanStrategy: delete
   providers:
     github:
       # Picks up every service repo created by the "New service on AWS" template.
